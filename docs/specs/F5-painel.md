@@ -16,6 +16,10 @@ Fronteira: só leitura sobre `Ticket` (F3) e `Event` (F2); Receita usa `pricePai
 
 ## Contrato
 
+### Pré-requisitos de ambiente
+- A stack está no ar a partir de um clone limpo (`bash scripts/up.sh`): banco migrado, seed carregada, API em `http://localhost:4000`, modo simulado (sem chave externa), com o **worker de pagamento rodando** (para confirmar ingressos e mover a Receita).
+- É possível montar cenários conhecidos: criar e publicar eventos como organizador da seed, comprar ingressos em vários status (pendente, confirmado, com check-in, estornado), mudar preço e lotação, cancelar o evento; ter a conta de organizador dona logada para abrir o painel na página de gestão.
+
 | ID | Dado / Quando / Então | Como verificar | Cobre |
 |---|---|---|---|
 | C-F5-01 | Dado um evento com ingressos em vários status, então Confirmados, Pendentes, Check-ins, Vagas disponíveis, Receita e Estornados batem com o estado dos ingressos. | Teste: montar um cenário conhecido e conferir os seis números. | CF5.1 (R12) |

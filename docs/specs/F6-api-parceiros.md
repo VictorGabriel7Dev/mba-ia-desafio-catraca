@@ -17,6 +17,10 @@ Realiza o contrato de parceiros e R06 pela API. Rotas, campos, códigos e ordem 
 
 ## Contrato
 
+### Pré-requisitos de ambiente
+- A stack está no ar a partir de um clone limpo (`bash scripts/up.sh`): banco migrado, seed carregada, API em `http://localhost:4000`, modo de pagamento simulado (sem chave externa), com o **worker de pagamento rodando** (para confirmar as compras feitas pela API).
+- A **chave de parceiro da seed** está ativa e vai no cabeçalho `X-Api-Key: parceiro-demo-key-123` (documentada no `README.md`/`AGENTS.md`); há uma conta de organizador da seed para criar e publicar os eventos que a API lista.
+
 | ID | Dado / Quando / Então | Como verificar | Cobre |
 |---|---|---|---|
 | C-F6-01 | Quando `GET /api/partner/events` é chamado com chave válida, então lista só os publicados e não cancelados, cada um com `availableSeats` = vagas disponíveis. | `curl`: criar draft, publicado e cancelado; só o publicado aparece, com `availableSeats` certo. | XF F6->F2 |

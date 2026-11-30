@@ -17,6 +17,10 @@ Fronteira: usa o `Ticket` (F3) e o `Event.status` (F2); não altera o modelo del
 
 ## Contrato
 
+### Pré-requisitos de ambiente
+- A stack está no ar a partir de um clone limpo (`bash scripts/up.sh`): banco migrado, seed carregada, API em `http://localhost:4000`, modo simulado (sem chave externa), com o **worker de pagamento rodando** (para confirmar os ingressos antes do check-in).
+- É possível montar os cenários: criar e publicar um evento como organizador da seed, comprar um ingresso (vitrine ou API de parceiros) e aguardar o worker confirmar (cartão final 0001); ter a conta de organizador dona do evento logada para operar o check-in na página de gestão.
+
 | ID | Dado / Quando / Então | Como verificar | Cobre |
 |---|---|---|---|
 | C-F4-01 | Dado um código inexistente ou de outro evento, quando faz o check-in, então a mensagem é "Ingresso inválido para este evento". | Teste da função de decisão e da rota. | CF4.1 (R10) |
