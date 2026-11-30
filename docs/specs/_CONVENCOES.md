@@ -8,7 +8,7 @@ Cada arquivo `docs/specs/FN-nome.md` tem, nesta ordem:
 
 1. **Spec** (o quê e por quê): o comportamento da feature em prosa, o papel que a usa, o que ela provê e o que consome (as mesmas setas do grafo do PRD), e as regras do brief (R01 a R13) que ela realiza.
 2. **Plano** (como): a lista de passos de implementação e os arquivos tocados (camadas: `domain`, `services`, `repositories`, `http`, `web`, `worker`), em ordem. O plano é o roteiro do agente que implementa a feature.
-3. **Contrato** (prova): uma tabela de itens verificáveis. Cada item tem um ID (`C-FN-NN`), um enunciado no formato dado/quando/então, a forma de verificar (comando ou efeito observável) e o critério do PRD que ele cobre (`CF`/`XF`). Cada critério de aceite do PRD (CFx.y e XF) mapeia para pelo menos um item de contrato; os itens cross-feature ficam no contrato da feature que consome a dependência.
+3. **Contrato** (prova): começa pelos **pré-requisitos de ambiente** (o que precisa estar no ar e carregado antes de exercitar os itens: a stack subida pelo `scripts/up.sh`, o banco migrado, a seed carregada, o worker rodando, a chave de parceiro, as contas da seed logadas conforme a feature) e segue com uma tabela de itens verificáveis. Cada item tem um ID (`C-FN-NN`), um enunciado no formato dado/quando/então, a forma de verificar (comando ou efeito observável) e o critério do PRD que ele cobre (`CF`/`XF`). Cada critério de aceite do PRD (CFx.y e XF) mapeia para pelo menos um item de contrato; os itens cross-feature ficam no contrato da feature que consome a dependência.
 
 O contrato é a fonte da avaliação independente: o avaliador percorre item a item e dá veredito por item com evidência.
 

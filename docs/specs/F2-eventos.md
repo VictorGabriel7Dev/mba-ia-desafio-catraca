@@ -18,6 +18,10 @@ Nota de fronteira: o `cancelar` transita ingressos (confirmed->refunded, pending
 
 ## Contrato
 
+### Pré-requisitos de ambiente
+- A stack está no ar a partir de um clone limpo (`bash scripts/up.sh`): banco migrado, seed carregada, API em `http://localhost:4000`, modo simulado (sem chave externa).
+- Há duas contas de organizador da seed (`ana.organizadora@catraca.dev` e `bruno.organizador@catraca.dev`) e uma de participante (`carla.participante@catraca.dev`), para exercitar criação/edição de evento, o isolamento por dono (R13) e a recusa ao participante. Login em `POST /api/auth/login`, sessão por Bearer.
+
 | ID | Dado / Quando / Então | Como verificar | Cobre |
 |---|---|---|---|
 | C-F2-01 | Quando cria ou edita um evento, então exige nome, `startsAt` no futuro, local, `capacity` inteira >=1 e `priceCents` > 0; `startsAt` no passado é rejeitado. | Teste de validação no criar e no editar. | CF2.1 (R01) |

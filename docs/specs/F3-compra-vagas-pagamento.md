@@ -18,6 +18,11 @@ Realiza R05, R06, R07, R08, R09. Modelos `Ticket`/`Payment`, gateway simulado e 
 
 ## Contrato
 
+### Pré-requisitos de ambiente
+- A stack está no ar a partir de um clone limpo (`bash scripts/up.sh`): banco migrado, seed carregada, API em `http://localhost:4000`, modo de pagamento simulado (sem chave externa).
+- O **worker de pagamento** sobe junto com o `up.sh` e processa os `Payment` vencidos (necessário para confirmar/recusar as compras do gateway simulado).
+- Há uma conta de participante da seed (`carla.participante@catraca.dev`) para comprar pela vitrine e uma de organizador para publicar os eventos; a chave de parceiro da seed existe para a compra pela API.
+
 | ID | Dado / Quando / Então | Como verificar | Cobre |
 |---|---|---|---|
 | C-F3-01 | Dado um evento publicado com lotação N, então ocupadas = `pending`+`confirmed` e disponíveis = N menos ocupadas; num evento cancelado, disponíveis = 0. | Teste: contagem após compras em vários status. | CF3.1 (R05) |

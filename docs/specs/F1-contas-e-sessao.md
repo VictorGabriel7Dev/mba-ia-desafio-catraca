@@ -18,6 +18,10 @@ Realiza parte de R13: a base de autorização que impede visitante e participant
 
 ## Contrato
 
+### Pré-requisitos de ambiente
+- A stack está no ar a partir de um clone limpo (`bash scripts/up.sh`): banco migrado, seed carregada, API em `http://localhost:4000`, modo de pagamento simulado (sem chave externa).
+- A seed criou as contas (dois organizadores, um participante) e uma chave de parceiro ativa; os e-mails e senhas estão em `AGENTS.md`/`README.md` e a chave de parceiro vai no cabeçalho `X-Api-Key`.
+
 | ID | Dado / Quando / Então | Como verificar | Cobre |
 |---|---|---|---|
 | C-F1-01 | Dado um e-mail novo, quando o participante se cadastra (nome, e-mail, senha), faz login e chama `me`, então recebe a própria identidade com papel `participant`; logout encerra a sessão. | Teste de integração nas rotas de auth. | CF1.1 |
