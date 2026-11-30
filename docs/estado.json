@@ -1,7 +1,7 @@
 {
   "projeto": "Catraca",
-  "commit": "ae5a06d",
-  "atualizadoEm": "2026-11-25",
+  "commit": "c4549c8",
+  "atualizadoEm": "2026-11-30",
   "features": {
     "F1": {
       "nome": "Contas e sessão",
@@ -19,13 +19,21 @@
       "nome": "Compra, vagas e pagamento",
       "status": "aprovada",
       "spec": "docs/specs/F3-compra-vagas-pagamento.md",
-      "relatorio": "docs/avaliacoes/F3-2026-11-25.md"
+      "relatorio": "docs/avaliacoes/F3-2026-11-30.md",
+      "relatorios": [
+        "docs/avaliacoes/F3-2026-11-25.md",
+        "docs/avaliacoes/F3-2026-11-30.md"
+      ]
     },
     "F4": {
       "nome": "Check-in",
       "status": "aprovada",
       "spec": "docs/specs/F4-check-in.md",
-      "relatorio": "docs/avaliacoes/F4-2026-11-25.md"
+      "relatorio": "docs/avaliacoes/F4-2026-11-30.md",
+      "relatorios": [
+        "docs/avaliacoes/F4-2026-11-25.md",
+        "docs/avaliacoes/F4-2026-11-30.md"
+      ]
     },
     "F5": {
       "nome": "Painel do evento",
