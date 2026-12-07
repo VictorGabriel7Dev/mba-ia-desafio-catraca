@@ -37,13 +37,13 @@ Decisões que o modelo fixa:
 ## Gateway simulado (modo padrão)
 
 Decisão pelo final do número do cartão (16 dígitos; se não tiver 16 dígitos, rejeita antes de criar o ingresso, `422 invalid_request` na API):
-- final `0001`: aprovado em 2 a 5s.
-- final `0002`: recusado em 2 a 5s.
+- final `0001`: aprovado em 2 a 3s.
+- final `0002`: recusado em 2 a 3s.
 - final `0003`: aprovado em 30 a 40s.
 - final `0004`: recusado em 30 a 40s.
-- qualquer outro final: recusado em 2 a 5s.
+- qualquer outro final: recusado em 2 a 3s.
 
-O `outcome` e o `resolveAt` são calculados na criação da compra e gravados no `Payment`. O worker é a função pura `processarPagamentosVencidos(agora)`: isso deixa o teste adiantar o relógio (passar um `agora` no futuro) e provar R08 sem esperar segundos reais.
+O `outcome` e o `resolveAt` são calculados na criação da compra e gravados no `Payment`. O worker é a função pura `processarPagamentosVencidos(agora)`: isso deixa o teste adiantar o relógio (passar um `agora` no futuro) e provar R08 sem esperar segundos reais. A faixa rápida vai só até 3s (não 5s) de propósito: o tempo observado de confirmação é o atraso sorteado pelo gateway mais, no pior caso, um intervalo de polling do worker (500ms), então 3000+500 fica em torno de 3500ms, com folga dentro dos 5s exigidos para o cartão 0001. A janela 2 a 3s é subconjunto da janela de 2 a 5s do brief (toda resposta segue entre 2 e 5 segundos); o teto foi reduzido de 5s para 3s conforme a correção do tutor de 2026-12-03 ("encurte a faixa rápida do gateway"), porque com o gateway podendo gastar os 5000ms cheios nenhum worker de polling garantiria a confirmação sob 5s.
 
 ## Códigos de erro e respostas
 

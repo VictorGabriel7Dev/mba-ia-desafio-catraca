@@ -39,8 +39,8 @@ Participantes também podem criar a própria conta pela interface; organizadores
 
 - `docs/PRD.md` - visão, 6 features, o que cada uma provê e consome, grafo de dependências, waves e critérios de aceite (inclusive os cross-feature), citando R01 a R13, e a seção de fora de escopo.
 - `docs/specs/` - a spec, o plano e o contrato de cada feature (`F1-*.md` a `F6-*.md`) e as convenções compartilhadas (`_CONVENCOES.md`).
-- `docs/avaliacoes/` - um relatório de avaliação independente por feature (`F1-2026-11-25.md` a `F6-2026-11-25.md`), com veredito por item e evidência.
-- `docs/estado.json` - o estado de cada feature e o caminho do relatório mais recente.
+- `docs/avaliacoes/` - um ou mais relatórios de avaliação independente por feature, com veredito por item e evidência. Os originais são de `2026-11-25`; reavaliações posteriores convivem com eles sem apagá-los (ex.: `F3-2026-12-06.md` com a correção de timing, `F3-2026-11-30.md` e `F4-2026-11-30.md`). O relatório vigente de cada feature, que aprova todos os itens do contrato, é o apontado por `docs/estado.json`.
+- `docs/estado.json` - o estado de cada feature, o relatório vigente de cada uma (campo `relatorio`) e o histórico de relatórios (campo `relatorios`).
 - `docs/FLUXO-DO-AVALIADOR.md` - como subir, rodar os gates e conferir o produto do zero.
 - `AGENTS.md` - porta de entrada dos agentes: comandos, contas, regras de camada e mapa.
 

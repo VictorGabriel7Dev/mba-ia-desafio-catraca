@@ -6,8 +6,11 @@ import type { ResultadoGateway } from "./ingresso";
 
 const QTD_DIGITOS = 16;
 
-// Faixas de atraso (ms): rapida 2 a 5s; lenta 30 a 40s.
-const FAIXA_RAPIDA: [number, number] = [2000, 5000];
+// Faixas de atraso (ms): rapida 2 a 3s; lenta 30 a 40s. A rapida tem teto 3000ms
+// (nao 5000) porque o tempo observado de confirmacao e este atraso MAIS ate um
+// intervalo de polling do worker (500ms): com 3000+500 o pior caso fica ~3500ms,
+// com folga dentro dos 5s exigidos para o cartao 0001. Ver worker.ts.
+const FAIXA_RAPIDA: [number, number] = [2000, 3000];
 const FAIXA_LENTA: [number, number] = [30000, 40000];
 
 export interface DecisaoPagamento {
@@ -50,7 +53,7 @@ function regraPeloFinal(final4: string): { outcome: ResultadoGateway; faixa: [nu
     case "0004":
       return { outcome: "declined", faixa: FAIXA_LENTA };
     default:
-      // Qualquer outro final: recusado em 2 a 5s.
+      // Qualquer outro final: recusado em 2 a 3s.
       return { outcome: "declined", faixa: FAIXA_RAPIDA };
   }
 }

@@ -10,7 +10,7 @@ A Catraca vende ingressos para eventos pequenos (shows em bar, workshops, meetup
 
 - API em **Node.js + TypeScript + Express**, **PostgreSQL** (via Prisma), front em **React + Vite**. Gateway de pagamento **simulado** como serviço interno (sem chave real). Tudo em **docker-compose**, sobe com um comando.
 - **R07 (sem overselling sob concorrência)**: reserva de vaga atômica no banco, numa transação que insere o ingresso só se `ocupadas < lotacao` (UPDATE condicional / `SELECT ... FOR UPDATE` no evento). A prova é a rajada de 30 compras simultâneas resultando em exatamente N `202` e o resto `409`.
-- **Gateway assíncrono**: a compra nasce `pending` e responde na hora (R06); um worker processa o pagamento chamando o gateway simulado (resposta em 2-5s ou 30-40s conforme o final do cartão) e transita o ingresso de forma **condicional** (só `pending` -> `confirmed`/`declined`); resposta que chegue após cancelamento não muda o status (R08, R11).
+- **Gateway assíncrono**: a compra nasce `pending` e responde na hora (R06); um worker processa o pagamento chamando o gateway simulado (resposta em 2-3s ou 30-40s conforme o final do cartão) e transita o ingresso de forma **condicional** (só `pending` -> `confirmed`/`declined`); resposta que chegue após cancelamento não muda o status (R08, R11).
 
 ## Features
 

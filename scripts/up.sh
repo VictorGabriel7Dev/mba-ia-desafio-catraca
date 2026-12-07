@@ -35,6 +35,18 @@ docker compose run --rm --no-deps api sh -lc "npx prisma migrate deploy && npm r
 echo "[up] subindo api, worker e web..."
 docker compose up -d api worker web
 
+# Promessa do brief: sobe com um unico comando e fica acessivel sem outro passo.
+# Esperamos a API responder /health antes de anunciar "no ar", para o avaliador nao
+# bater numa conexao recusada nos primeiros segundos (build/boot da API).
+echo "[up] aguardando a API responder em /health..."
+for _ in $(seq 1 60); do
+  if curl -sf "http://localhost:4000/health" >/dev/null 2>&1; then
+    echo "[up] API respondendo."
+    break
+  fi
+  sleep 1
+done
+
 cat <<FIM
 
 ========================================================
